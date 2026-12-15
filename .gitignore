@@ -1,0 +1,9 @@
+.vagrant/
+*.vmdk
+*.vdi
+*.vbox
+*.vbox-prev
+*.box
+*.pem
+*.key
+.env
