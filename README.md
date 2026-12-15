@@ -6,7 +6,7 @@ Linux 기반 엔터프라이즈 인프라를 직접 구축하고, 자동화·운
 
 퍼블릭 클라우드의 관리형 서비스에 의존하지 않고 가상화, 네트워크, Web/WAS, 데이터베이스 및 운영 도구를 직접 구성한다. 기본 3-Tier 환경에서 시작하여 고가용성, 프라이빗 클라우드 및 컨테이너 플랫폼으로 학습 범위를 확장한다.
 
-**Status:** Planning — 아직 구축 및 검증 전.
+**Status:** In Progress — Lab 01-01 기본 인프라 구축 및 SSH/네트워크 검증 완료 (2026-12-15).
 
 ## Objectives
 
@@ -39,8 +39,8 @@ flowchart TD
 
 | Layer | Technology |
 | --- | --- |
-| Virtualization | VirtualBox |
-| Operating System | Rocky Linux 9 (planned) |
+| Virtualization | VirtualBox 7.1.12, Vagrant 2.4.3 |
+| Operating System | Rocky Linux 8 (box 8.8-20230518.0) |
 | Networking & Security | TCP/IP, DHCP, DNS, SSH, firewalld, iptables concepts |
 | Web Server | Nginx |
 | Application Server | Apache Tomcat, JDK, Jakarta Servlet, Maven |
@@ -50,13 +50,13 @@ flowchart TD
 | Operations | Backup/Restore, Replication, Keepalived (optional), APM (optional) |
 | Cloud Platforms | OpenStack, Docker, Kubernetes, Red Hat OpenShift |
 
-버전 및 VM 사양은 실제 실습 환경 확정 시 기록한다. Rocky Linux의 기본 방화벽 백엔드인 nftables와 iptables의 관계도 함께 학습한다.
+VM 4대의 실제 사양 및 검증 결과는 [Lab 01-01](phase-01-linux-network/lab-01-01.md), 장애 해결 과정은 [트러블슈팅 기록](docs/troubleshooting/lab-01-01.md)을 참조한다. Rocky Linux의 기본 방화벽 백엔드인 nftables와 iptables의 관계도 함께 학습한다.
 
 ## Learning Roadmap
 
 | Phase | Lab | Scope | Status |
 | --- | --- | --- | --- |
-| 01 | 01-01 | VirtualBox 및 Linux VM 생성, 기본 사용자·SSH 설정 | Planned |
+| 01 | [01-01](phase-01-linux-network/lab-01-01.md) | VirtualBox 및 Linux VM 생성, 기본 사용자·SSH 설정 | Completed |
 | 01 | 01-02 | NAT/Host-only, DHCP·고정 IP, DNS 및 OSI 모델 | Planned |
 | 01 | 01-03 | firewalld, iptables 기본 규칙 및 통신 검증 | Planned |
 | 02 | 02-01 | Nginx 설치 및 정적 페이지 배포 | Planned |
@@ -86,6 +86,8 @@ flowchart TD
 ```text
 enterprise-infra-lab/
 ├── README.md
+├── Vagrantfile
+├── .gitignore
 ├── docs/
 │   ├── architecture/
 │   └── troubleshooting/
