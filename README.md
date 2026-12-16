@@ -6,7 +6,7 @@ Linux 기반 엔터프라이즈 인프라를 직접 구축하고, 자동화·운
 
 퍼블릭 클라우드의 관리형 서비스에 의존하지 않고 가상화, 네트워크, Web/WAS, 데이터베이스 및 운영 도구를 직접 구성한다. 기본 3-Tier 환경에서 시작하여 고가용성, 프라이빗 클라우드 및 컨테이너 플랫폼으로 학습 범위를 확장한다.
 
-**Status:** In Progress — Lab 01-01 기본 인프라 구축 및 SSH/네트워크 검증 완료 (2026-12-15).
+**Status:** In Progress — Lab 01-02 Linux 네트워크 관리 수동 실습 완료 (2026-12-16).
 
 ## Objectives
 
@@ -57,7 +57,7 @@ VM 4대의 실제 사양 및 검증 결과는 [Lab 01-01](phase-01-linux-network
 | Phase | Lab | Scope | Status |
 | --- | --- | --- | --- |
 | 01 | [01-01](phase-01-linux-network/lab-01-01.md) | VirtualBox 및 Linux VM 생성, 기본 사용자·SSH 설정 | Completed |
-| 01 | 01-02 | NAT/Host-only, DHCP·고정 IP, DNS 및 OSI 모델 | Planned |
+| 01 | [01-02](phase-01-linux-network/lab-01-02.md) | DHCP·DNS·NSS, NetworkManager, 임시/영구 IP 및 hosts | Completed |
 | 01 | 01-03 | firewalld, iptables 기본 규칙 및 통신 검증 | Planned |
 | 02 | 02-01 | Nginx 설치 및 정적 페이지 배포 | Planned |
 | 02 | 02-02 | JDK, Tomcat, Jakarta Servlet WAR 배포 | Planned |
@@ -88,6 +88,8 @@ enterprise-infra-lab/
 ├── README.md
 ├── Vagrantfile
 ├── .gitignore
+├── scripts/
+│   └── configure-hosts.sh
 ├── docs/
 │   ├── architecture/
 │   └── troubleshooting/
