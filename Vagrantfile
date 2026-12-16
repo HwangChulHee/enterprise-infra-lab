@@ -8,6 +8,8 @@ Vagrant.configure("2") do |config|
     config.vbguest.auto_update = false
   end
 
+  config.vm.provision "shell", path: "scripts/configure-hosts.sh"
+
   nodes = [
     { name: "web01", ip: "192.168.60.11", cpu: 2, ram: 2048 },
     { name: "was01", ip: "192.168.60.12", cpu: 2, ram: 3072 },
